@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muskan Gangwani – Content Writer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1612;
+    --parchment: #f9f5ee;
+    --warm: #f0e8d8;
+    --gold: #b8936a;
+    --gold-light: #d4aa80;
+    --rust: #8b4513;
+    --muted: #7a6e63;
+    --border: #d9cfc0;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 80px 40px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,147,106,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 320px;
+    line-height: 1;
+    color: rgba(184,147,106,0.06);
+    position: absolute;
+    bottom: -60px;
+    left: 20px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 300;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    margin-bottom: 10px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-subtitle {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(249,245,238,0.55);
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+  }
+  .hero-contacts a {
+    color: rgba(249,245,238,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: color .2s;
+  }
+  .hero-contacts a:hover { color: var(--gold-light); }
+  .hero-contacts .icon {
+    width: 16px; height: 16px;
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── SECTION ── */
+  .section { margin-top: 64px; }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .section-head h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -.5px;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-num {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    display: inline-block;
+  }
+
+  /* ── PROFILE ── */
+  .profile-text p { color: #3a3530; max-width: 720px; }
+  .profile-text p + p { margin-top: 12px; }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .skill-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .skill-card:hover {
+    box-shadow: 0 6px 24px rgba(26,22,18,0.08);
+    transform: translateY(-2px);
+  }
+  .skill-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--rust);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-card ul { list-style: none; }
+  .skill-card ul li {
+    font-size: 13.5px;
+    color: var(--muted);
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .skill-card ul li::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    border-left: 4px solid var(--gold);
+  }
+  .exp-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .exp-role { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; }
+  .exp-company { color: var(--gold); font-size: 14px; font-weight: 500; margin-top: 2px; }
+  .exp-date {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 14px;
+    color: #3a3530;
+    padding: 5px 0 5px 20px;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 13px;
+  }
+
+  /* ── BLOG PORTFOLIO ── */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .blog-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: box-shadow .2s, transform .2s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .blog-card:hover {
+    box-shadow: 0 8px 28px rgba(26,22,18,0.10);
+    transform: translateY(-3px);
+  }
+  .blog-emoji { font-size: 28px; line-height: 1; }
+  .blog-client {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .blog-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .blog-contributions { list-style: none; }
+  .blog-contributions li {
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 2px 0 2px 14px;
+    position: relative;
+  }
+  .blog-contributions li::before {
+    content: '·';
+    position: absolute;
+    left: 4px;
+    color: var(--gold);
+  }
+  .blog-link-row {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: .5px;
+  }
+  .blog-link-row svg { width: 13px; height: 13px; }
+
+  /* ── SOCIAL ── */
+  .social-intro {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 22px;
+    max-width: 600px;
+  }
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .social-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: box-shadow .2s, transform .2s, border-color .2s;
+  }
+  .social-card:hover {
+    box-shadow: 0 4px 18px rgba(26,22,18,0.09);
+    transform: translateY(-2px);
+    border-color: var(--gold);
+  }
+  .social-ig {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .social-ig svg { width: 18px; height: 18px; fill: white; }
+  .social-name { font-size: 13px; font-weight: 500; }
+  .social-handle { font-size: 11.5px; color: var(--muted); }
+
+  .social-resp {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px 24px;
+  }
+  .social-resp h3 {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .social-resp ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .social-resp ul li {
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--warm);
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── CLIENT WEBSITES ── */
+  .client-websites {
+    background: var(--warm);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+  }
+  .client-websites-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .client-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+  .client-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--rust);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  .client-link:hover { color: var(--gold); }
+  .client-link svg { width: 13px; height: 13px; opacity: 0.7; flex-shrink: 0; }
+
+  /* ── PORTFOLIO NOTE ── */
+  .portfolio-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 20px;
+    background: #fdf8f0;
+    border: 1px solid #e8d8be;
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .portfolio-note svg { color: var(--gold); margin-top: 1px; }
+  .portfolio-note strong { color: var(--rust); }
+
+  /* ── SOCIAL NOTES ── */
+  .social-notes-block {
+    margin-top: 18px;
+    background: #fdf8f0;
+    border: 1px solid #e8d8be;
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 18px 22px;
+  }
+  .social-notes-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .social-notes-title svg { color: var(--gold); }
+  .social-notes-list { list-style: none; }
+  .social-notes-list li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 4px 0 4px 18px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .social-notes-list li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* ── REELS ── */
+  .reels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .reel-card {
+    background: var(--ink);
+    border-radius: 4px;
+    padding: 22px 18px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--parchment);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: background .2s, transform .2s;
+  }
+  .reel-card:hover { background: #2a241e; transform: translateY(-2px); }
+  .reel-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: grid;
+    place-items: center;
+  }
+  .reel-icon svg { width: 18px; height: 18px; fill: var(--gold-light); margin-left: 2px; }
+  .reel-label { font-size: 12px; color: rgba(249,245,238,0.65); letter-spacing: 1px; text-transform: uppercase; }
+  .reel-num { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--gold-light); }
+
+  .reel-resp {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px 24px;
+  }
+  .reel-resp h3 {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .reel-resp ul { list-style: none; }
+  .reel-resp ul li {
+    font-size: 13.5px;
+    color: #3a3530;
+    padding: 4px 0 4px 18px;
+    position: relative;
+  }
+  .reel-resp ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* ── LANGUAGES ── */
+  .lang-row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .lang-chip {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 24px;
+    text-align: center;
+    min-width: 130px;
+  }
+  .lang-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; }
+  .lang-level { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 2px; }
+
+  /* ── EDUCATION ── */
+  .edu-block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 26px 28px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .edu-uni { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .edu-grad {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 72px;
+    padding: 30px 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: .5px;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 56px 24px 52px; }
+    .hero h1 { font-size: 48px; }
+    .exp-top { flex-direction: column; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .reels-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner > * { animation: fadeUp .7s ease both; }
+  .hero-label    { animation-delay: .05s; }
+  .hero h1       { animation-delay: .15s; }
+  .hero-subtitle { animation-delay: .25s; }
+  .hero-contacts { animation-delay: .35s; }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Muskan <em>Gangwani</em></h1>
+    <p class="hero-subtitle">Content Writer &nbsp;·&nbsp; SEO Blog Writer &nbsp;·&nbsp; Social Media Content Creator</p>
+    <div class="hero-contacts">
+      <a href="mailto:muskangangwani21@gmail.com">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        muskangangwani21@gmail.com
+      </a>
+      <a href="tel:+918154098783">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.61A16 16 0 0 0 15.39 16l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +91 81540 98783
+      </a>
+      <a href="https://www.linkedin.com/in/muskan-gangwani-/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BqRWZ5e8LS8GU4VHlJb%2F4rg%3D%3D" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Junagadh, Gujarat
+      </a>
+      <a href="Muskan_Gangwani_Resume.pdf" download="Muskan_Gangwani_Resume.pdf" style="background:var(--gold);color:var(--ink);padding:6px 16px;border-radius:3px;font-weight:500;letter-spacing:.5px;display:flex;align-items:center;gap:7px;">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Resume
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ══ PROFESSIONAL PROFILE ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num"></span>
+      <h2>Profile Summary</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="profile-text">
+      <p>Results-driven Content Writer with nearly 2 years of experience creating SEO-optimized blogs, website content, and digital marketing material. Experienced in developing engaging, informative, and search-optimized content across healthcare, medical, and service-based industries.</p>
+      <p>Skilled in blog writing, website content, social media content creation, and digital storytelling. Also experienced in script writing, voiceovers, and anchoring for promotional content, contributing to multimedia marketing campaigns.</p>
+      <p>Proven ability to collaborate with marketing and design teams to produce high-quality content aligned with brand voice and audience engagement goals.</p>
+    </div>
+  </section>
+
+  <!-- ══ CORE SKILLS ═══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num"></span>
+      <h2>Core Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Content Writing</h3>
+        <ul>
+          <li>SEO Blog Writing</li>
+          <li>Article Writing</li>
+          <li>Script Writing</li>
+          <li>Multilingual Content</li>
+          <li>Copywriting</li>
+          <li>Content Research</li>
+          <li>Proofreading &amp; Editing</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Digital Marketing</h3>
+        <ul>
+          <li>SEO Content Optimization</li>
+          <li>Google Business Profile</li>
+          <li>Social Media Content</li>
+          <li>Content Calendar Planning</li>
+          <li>Trend Research</li>
+          <li>Brand Communication</li>
+          <li>Promotional Content</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Tools &amp; Platforms</h3>
+        <ul>
+          <li>WordPress (Basic)</li>
+          <li>Google Workspace</li>
+          <li>Microsoft Office</li>
+          <li>AI-Assisted Content Creation</li>
+          <li>Canva (Basic)</li>
+          <li>Grammarly</li>
+          <li>Meta Business Suite</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ KEY ACHIEVEMENTS ════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num"></span>
+      <h2>Key Achievements</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-block">
+      <ul class="exp-bullets">
+        <li>Created 100+ SEO-optimized blogs, website pages, social media captions, and promotional content for healthcare and service-based brands.</li>
+        <li>Managed content creation for multiple healthcare professionals, clinics, and hospital social media accounts to support audience engagement and brand communication.</li>
+        <li>Contributed to improving online visibility through SEO-focused content structuring, keyword-based writing, and patient-friendly digital communication.</li>
+        <li>Successfully handled multilingual content creation in English, Hindi, and Gujarati while maintaining consistent brand tone and messaging.</li>
+        <li>Developed social media captions, awareness posts, and engagement-focused content tailored for healthcare audiences and digital campaigns.</li>
+        <li>Worked on promotional video campaigns including script writing, voiceovers, and anchoring support for digital marketing initiatives.</li>
+        <li>Collaborated with marketing and design teams to create informative, visually aligned, and audience-focused content across platforms.</li>
+        <li>Managed and optimized multiple Google Business Profiles to improve local search presence and business visibility.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ EXPERIENCE ════════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num"></span>
+      <h2>Professional Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-block">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Content Writer</div>
+          <div class="exp-company">Topclues Solutions · Junagadh</div>
+        </div>
+        <div class="exp-date">Feb 2024 – Nov 2025</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Created SEO-optimized blog articles, website content, and service pages for multiple client websites.</li>
+        <li>Produced healthcare and medical awareness blogs focused on patient education and search engine visibility.</li>
+        <li>Developed social media captions and content calendars for healthcare professionals and hospitals.</li>
+        <li>Managed and optimized Google Business Profiles to improve local search visibility.</li>
+        <li>Wrote scripts and delivered voiceovers for promotional marketing videos.</li>
+        <li>Anchored and assisted in producing digital promotional content.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ BLOG PORTFOLIO ════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num"></span>
+      <h2>Blog Writing Portfolio</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Client Website Links -->
+    <div class="client-websites">
+      <div class="client-websites-label">Client Websites</div>
+      <div class="client-links-row">
+        <a class="client-link" href="https://parshvidental.in" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          parshvidental.in
+        </a>
+        <a class="client-link" href="https://hirparadental.in" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          hirparadental.in
+        </a>
+        <a class="client-link" href="https://uniqueivfcenter.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          uniqueivfcenter.com
+        </a>
+        <a class="client-link" href="https://vidhineuropsychiatryhospital.in" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          vidhineuropsychiatryhospital.in
+        </a>
+      </div>
+    </div>
+
+    <div class="blog-grid">
+
+      <a class="blog-card" href="https://parshvidental.in/dental-trauma-in-children-expert-care-at-parshvi-dental-care-junagadh/" target="_blank" rel="noopener">
+        <div class="blog-emoji">🦷</div>
+        <div>
+          <div class="blog-client">Parshvi Dental Care</div>
+          <div class="blog-title">Dental Trauma in Children – Expert Care at Parshvi Dental Care</div>
+        </div>
+        <ul class="blog-contributions">
+          <li>Researched &amp; wrote SEO-optimized healthcare blog</li>
+          <li>Structured for patient awareness and readability</li>
+          <li>Keyword-focused headings and clear explanations</li>
+        </ul>
+        <div class="blog-link-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Read Article
+        </div>
+      </a>
+
+      <a class="blog-card" href="https://hirparadental.in/our-blog/f/restore-confident-smiles-with-full-mouth-dental-implants" target="_blank" rel="noopener">
+        <div class="blog-emoji">🦷</div>
+        <div>
+          <div class="blog-client">Hirpara Dental Clinic</div>
+          <div class="blog-title">Restore Confident Smiles with Full Mouth Dental Implants</div>
+        </div>
+        <ul class="blog-contributions">
+          <li>Patient-focused blog on dental implant treatment</li>
+          <li>SEO-structured headings and informative sections</li>
+          <li>Benefits, procedure, and recovery insights</li>
+        </ul>
+        <div class="blog-link-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Read Article
+        </div>
+      </a>
+
+      <a class="blog-card" href="https://uniqueivfcenter.com/womens-health-matters-expert-care-at-unique-ivf-best-ivf-center-in-junagadh/" target="_blank" rel="noopener">
+        <div class="blog-emoji">🧬</div>
+        <div>
+          <div class="blog-client">Unique IVF Center</div>
+          <div class="blog-title">Women's Health Matters: Expert Care at Unique IVF</div>
+        </div>
+        <ul class="blog-contributions">
+          <li>Educational blog for women's health awareness</li>
+          <li>Simplified medical information for patients</li>
+          <li>SEO-friendly formatting and structure</li>
+        </ul>
+        <div class="blog-link-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Read Article
+        </div>
+      </a>
+
+      <a class="blog-card" href="https://vidhineuropsychiatryhospital.in/healing-minds-at-vidhi-neuropsychiatry-hospital-understanding-the-long-term-impact-of-trauma/" target="_blank" rel="noopener">
+        <div class="blog-emoji">🧠</div>
+        <div>
+          <div class="blog-client">Vidhi Neuropsychiatry Hospital</div>
+          <div class="blog-title">Understanding the Long-Term Impact of Trauma</div>
+        </div>
+        <ul class="blog-contributions">
+          <li>Mental health awareness content</li>
+          <li>Patient education and emotional wellbeing focus</li>
+          <li>Structured for clarity and reader engagement</li>
+        </ul>
+        <div class="blog-link-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Read Article
+        </div>
+      </a>
+
+    </div>
+
+    <div class="portfolio-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span><strong>Note:</strong> The above blogs and article links were written and managed by me during my employment period with the company (Topclues Solutions, Feb 2024 – Nov 2025).</span>
+    </div>
+  </section>
+
+  <!-- ══ SOCIAL MEDIA ══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num"></span>
+      <h2>Social Media Content</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="social-intro">Healthcare social media accounts managed — click any profile to view the content.</p>
+    <div class="social-grid">
+
+      <a class="social-card" href="https://www.instagram.com/dr_utpala_gohel" target="_blank" rel="noopener">
+        <div class="social-ig">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="white" stroke-width="2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="white"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2"/></svg>
+        </div>
+        <div>
+          <div class="social-name">Dr. Utpala Gohel</div>
+          <div class="social-handle">@dr_utpala_gohel</div>
+        </div>
+      </a>
+
+      <a class="social-card" href="https://www.instagram.com/dr.pratik_r._gohil" target="_blank" rel="noopener">
+        <div class="social-ig">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="white" stroke-width="2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="white"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2"/></svg>
+        </div>
+        <div>
+          <div class="social-name">Dr. Pratik R. Gohil</div>
+          <div class="social-handle">@dr.pratik_r._gohil</div>
+        </div>
+      </a>
+
+      <a class="social-card" href="https://www.instagram.com/vidhi_neuro_psychiatry" target="_blank" rel="noopener">
+        <div class="social-ig">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="white" stroke-width="2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="white"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2"/></svg>
+        </div>
+        <div>
+          <div class="social-name">Vidhi Neuropsychiatry</div>
+          <div class="social-handle">@vidhi_neuro_psychiatry</div>
+        </div>
+      </a>
+
+      <a class="social-card" href="https://www.instagram.com/manosparsh_hospital" target="_blank" rel="noopener">
+        <div class="social-ig">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="white" stroke-width="2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="white"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2"/></svg>
+        </div>
+        <div>
+          <div class="social-name">Manosparsh Hospital</div>
+          <div class="social-handle">@manosparsh_hospital</div>
+        </div>
+      </a>
+
+    </div>
+    <div class="social-resp">
+      <h3>Responsibilities</h3>
+      <ul>
+        <li>Writing captions and awareness posts</li>
+        <li>Planning healthcare content themes</li>
+        <li>Creating patient-friendly informational content</li>
+        <li>Supporting brand communication and engagement</li>
+      </ul>
+    </div>
+
+    <div class="social-notes-block">
+      <div class="social-notes-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Notes
+      </div>
+      <ul class="social-notes-list">
+        <li>Social media captions and post content were created based on the client's requirements and communication goals.</li>
+        <li>Content was written in Hindi, English, and Gujarati depending on the target audience of the page.</li>
+        <li>Posts were designed to provide healthcare awareness, educational information, and audience engagement.</li>
+        <li>Content ideas and captions were developed to maintain clear, simple, and informative communication with followers.</li>
+        <li>The work mentioned above was handled by me during my employment period with the company.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ REELS / PROMO CONTENT ════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num"></span>
+      <h2>Promotional Content &amp; Anchoring</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="reels-grid">
+      <a class="reel-card" href="https://www.instagram.com/reel/DHDqdrhuIXM/" target="_blank" rel="noopener">
+        <div class="reel-icon">
+          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="reel-num">01</div>
+        <div class="reel-label">Watch Reel</div>
+      </a>
+      <a class="reel-card" href="https://www.instagram.com/reel/DGU6ty5t9Sp/" target="_blank" rel="noopener">
+        <div class="reel-icon">
+          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="reel-num">02</div>
+        <div class="reel-label">Watch Reel</div>
+      </a>
+      <a class="reel-card" href="https://www.instagram.com/reel/DGSOfEdqByA/" target="_blank" rel="noopener">
+        <div class="reel-icon">
+          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="reel-num">03</div>
+        <div class="reel-label">Watch Reel</div>
+      </a>
+      <a class="reel-card" href="https://www.instagram.com/reel/DGPwZ1NIxBb/" target="_blank" rel="noopener">
+        <div class="reel-icon">
+          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="reel-num">04</div>
+        <div class="reel-label">Watch Reel</div>
+      </a>
+    </div>
+    <div class="reel-resp">
+      <h3>Contributions</h3>
+      <ul>
+        <li>Wrote scripts for promotional video content</li>
+        <li>Delivered voiceovers and anchoring</li>
+        <li>Assisted in production of digital marketing campaigns</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ LANGUAGES ════════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num"></span>
+      <h2>Languages</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="lang-row">
+      <div class="lang-chip"><div class="lang-name">English</div><div class="lang-level">Professional</div></div>
+      <div class="lang-chip"><div class="lang-name">Hindi</div><div class="lang-level">Fluent</div></div>
+      <div class="lang-chip"><div class="lang-name">Gujarati</div><div class="lang-level">Native</div></div>
+      <div class="lang-chip"><div class="lang-name">Sindhi</div><div class="lang-level">Native</div></div>
+    </div>
+  </section>
+
+  <!-- ══ EDUCATION ════════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num"></span>
+      <h2>Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-block">
+      <div>
+        <div class="edu-degree">Bachelor of Vocation (B.Voc) in Information Technology</div>
+        <div class="edu-uni">Noble University, Junagadh | 2023 – 2026</div>
+      </div>
+      <div class="edu-grad">Expected May 2026</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Muskan Gangwani &nbsp;·&nbsp; <a href="mailto:muskangangwani21@gmail.com">muskangangwani21@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/muskan-gangwani-/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BqRWZ5e8LS8GU4VHlJb%2F4rg%3D%3D" target="_blank" rel="noopener">LinkedIn</a></p>
+</footer>
+
+</body>
+</html>
